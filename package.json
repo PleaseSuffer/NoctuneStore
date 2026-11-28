@@ -1,0 +1,21 @@
+{
+  "name": "noctune-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Noctune theme and extension sources, signed catalogs and GitHub Releases publication tools",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-store.cjs",
+    "test": "node --test tests/store.test.cjs",
+    "inventory": "node scripts/release-inventory.cjs",
+    "publish:assets": "node scripts/publish-release-assets.cjs",
+    "verify:remote": "node scripts/publish-release-assets.cjs --verify-only",
+    "build": "electron scripts/build-catalogs.cjs"
+  },
+  "devDependencies": {
+    "electron": "42.11.10"
+  }
+}

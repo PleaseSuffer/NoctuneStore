@@ -1,0 +1,5 @@
+{
+  "repository": "https://github.com/PleaseSuffer/NoctunePlayer",
+  "commit": "877cd00c805ecc7068dad3a8d3a33ff6b9531b7b",
+  "note": "Sources and runtime validation contracts imported from this commit. Release binaries are outside Git."
+}

@@ -1,0 +1,614 @@
+{
+  "format": "noctune-store-assets",
+  "formatVersion": 1,
+  "releases": [
+    {
+      "id": "noctune-chroma",
+      "version": "1.0.0",
+      "kind": "extension",
+      "tag": "extension-noctune-chroma-1.0.0",
+      "assets": [
+        {
+          "name": "noctune-chroma-1.0.0.noctaddon",
+          "path": "addons/distribution/noctune-chroma/1.0.0/noctune-chroma-1.0.0.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-chroma-1.0.0/noctune-chroma-1.0.0.noctaddon",
+          "sha256": "f33f8df9859a281c7b1698d4b5d929f72753d6c22054314dc4825f28e90ff346",
+          "size": 1181179
+        }
+      ]
+    },
+    {
+      "id": "noctune-chroma",
+      "version": "1.0.1",
+      "kind": "extension",
+      "tag": "extension-noctune-chroma-1.0.1",
+      "assets": [
+        {
+          "name": "noctune-chroma-1.0.1.noctaddon",
+          "path": "addons/distribution/noctune-chroma/1.0.1/noctune-chroma-1.0.1.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-chroma-1.0.1/noctune-chroma-1.0.1.noctaddon",
+          "sha256": "1a8cb2450e11cc25e0f4d1d1ea67a96a75a84bd756b446509094326e94fa2323",
+          "size": 1186869
+        }
+      ]
+    },
+    {
+      "id": "noctune-dusk",
+      "version": "1.0.0",
+      "kind": "extension",
+      "tag": "extension-noctune-dusk-1.0.0",
+      "assets": [
+        {
+          "name": "noctune-dusk-1.0.0.noctaddon",
+          "path": "addons/distribution/noctune-dusk/1.0.0/noctune-dusk-1.0.0.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-dusk-1.0.0/noctune-dusk-1.0.0.noctaddon",
+          "sha256": "9af0228245130dcc65837a646c63df8e75f0e47f0f5ba01abd32bb004e57f4a1",
+          "size": 1136299
+        }
+      ]
+    },
+    {
+      "id": "noctune-dusk",
+      "version": "1.0.1",
+      "kind": "extension",
+      "tag": "extension-noctune-dusk-1.0.1",
+      "assets": [
+        {
+          "name": "noctune-dusk-1.0.1.noctaddon",
+          "path": "addons/distribution/noctune-dusk/1.0.1/noctune-dusk-1.0.1.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-dusk-1.0.1/noctune-dusk-1.0.1.noctaddon",
+          "sha256": "1fbbb5840a589b4c8281f9cb35c4e92e9974ebc2e404f13516dcddd487bd6036",
+          "size": 1140698
+        }
+      ]
+    },
+    {
+      "id": "noctune-shades",
+      "version": "1.0.0",
+      "kind": "extension",
+      "tag": "extension-noctune-shades-1.0.0",
+      "assets": [
+        {
+          "name": "noctune-shades-1.0.0.noctaddon",
+          "path": "addons/distribution/noctune-shades/1.0.0/noctune-shades-1.0.0.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-shades-1.0.0/noctune-shades-1.0.0.noctaddon",
+          "sha256": "60b7e82d3467f7db529b6f6385b9155ad77d4ec9fedc712dd34b4edb3cbba27a",
+          "size": 1095052
+        }
+      ]
+    },
+    {
+      "id": "noctune-shades",
+      "version": "1.0.1",
+      "kind": "extension",
+      "tag": "extension-noctune-shades-1.0.1",
+      "assets": [
+        {
+          "name": "noctune-shades-1.0.1.noctaddon",
+          "path": "addons/distribution/noctune-shades/1.0.1/noctune-shades-1.0.1.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-shades-1.0.1/noctune-shades-1.0.1.noctaddon",
+          "sha256": "0ab5f0179c7e36c97aafe4566e8a5d8f71251433b99a2072a7c2eae027712d1e",
+          "size": 1097574
+        }
+      ]
+    },
+    {
+      "id": "noctune-sleep",
+      "version": "1.0.0",
+      "kind": "extension",
+      "tag": "extension-noctune-sleep-1.0.0",
+      "assets": [
+        {
+          "name": "noctune-sleep-1.0.0.noctaddon",
+          "path": "addons/distribution/noctune-sleep/1.0.0/noctune-sleep-1.0.0.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-sleep-1.0.0/noctune-sleep-1.0.0.noctaddon",
+          "sha256": "cd485a55c337f45ce3251f71c41b1bc63adb195d9e7ffba293a38469a8bff8eb",
+          "size": 1125550
+        }
+      ]
+    },
+    {
+      "id": "noctune-sleep",
+      "version": "1.0.1",
+      "kind": "extension",
+      "tag": "extension-noctune-sleep-1.0.1",
+      "assets": [
+        {
+          "name": "noctune-sleep-1.0.1.noctaddon",
+          "path": "addons/distribution/noctune-sleep/1.0.1/noctune-sleep-1.0.1.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-noctune-sleep-1.0.1/noctune-sleep-1.0.1.noctaddon",
+          "sha256": "ec370b0a50d9d087f921849743a4df85a114130e58f1b92433b1e693896d2007",
+          "size": 1128826
+        }
+      ]
+    },
+    {
+      "id": "yandex-music",
+      "version": "0.3.13",
+      "kind": "extension",
+      "tag": "extension-yandex-music-0.3.13",
+      "assets": [
+        {
+          "name": "yandex-music-0.3.13.noctaddon",
+          "path": "addons/distribution/yandex-music/0.3.13/yandex-music-0.3.13.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-yandex-music-0.3.13/yandex-music-0.3.13.noctaddon",
+          "sha256": "62c8b3d8f18343cb18e590981a970123e4ace8c10a7b780f1c92a389653b1912",
+          "size": 104760
+        }
+      ]
+    },
+    {
+      "id": "yandex-music",
+      "version": "0.3.14",
+      "kind": "extension",
+      "tag": "extension-yandex-music-0.3.14",
+      "assets": [
+        {
+          "name": "yandex-music-0.3.14.noctaddon",
+          "path": "addons/distribution/yandex-music/0.3.14/yandex-music-0.3.14.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-yandex-music-0.3.14/yandex-music-0.3.14.noctaddon",
+          "sha256": "4e56cef25f8abe430fdf00d317103a5d76e400a5b514ff4f51b20212f2eb4b51",
+          "size": 104760
+        }
+      ]
+    },
+    {
+      "id": "yandex-music",
+      "version": "0.3.15",
+      "kind": "extension",
+      "tag": "extension-yandex-music-0.3.15",
+      "assets": [
+        {
+          "name": "yandex-music-0.3.15.noctaddon",
+          "path": "addons/distribution/yandex-music/0.3.15/yandex-music-0.3.15.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-yandex-music-0.3.15/yandex-music-0.3.15.noctaddon",
+          "sha256": "b9341845cd685d7392ec17fd928b9a7126d2195c5f6f42c6327160d34a64b15f",
+          "size": 108308
+        }
+      ]
+    },
+    {
+      "id": "yandex-music",
+      "version": "0.3.16",
+      "kind": "extension",
+      "tag": "extension-yandex-music-0.3.16",
+      "assets": [
+        {
+          "name": "yandex-music-0.3.16.noctaddon",
+          "path": "addons/distribution/yandex-music/0.3.16/yandex-music-0.3.16.noctaddon",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/extension-yandex-music-0.3.16/yandex-music-0.3.16.noctaddon",
+          "sha256": "5eec6448b977972b0fc204791a7e0e6411ba269f6e686669005f65378e74a2ee",
+          "size": 109863
+        }
+      ]
+    },
+    {
+      "id": "02-night-hill",
+      "version": "1.0.0",
+      "kind": "theme",
+      "tag": "theme-02-night-hill-1.0.0",
+      "assets": [
+        {
+          "name": "02-night-hill-1.0.0.noctheme",
+          "path": "addons/distribution/02-night-hill/1.0.0/02-night-hill-1.0.0.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-02-night-hill-1.0.0/02-night-hill-1.0.0.noctheme",
+          "sha256": "f937a1217429e83ead5056c0493e8995ffdb317ec6ad00f7ad674cd73f9f7c7b",
+          "size": 6846548
+        }
+      ]
+    },
+    {
+      "id": "03-rain-window",
+      "version": "1.0.1",
+      "kind": "theme",
+      "tag": "theme-03-rain-window-1.0.1",
+      "assets": [
+        {
+          "name": "03-rain-window-1.0.1.noctheme",
+          "path": "addons/distribution/03-rain-window/1.0.1/03-rain-window-1.0.1.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-03-rain-window-1.0.1/03-rain-window-1.0.1.noctheme",
+          "sha256": "3798920f8055fc117a38959f313fda3252264aadae16d03dad837157f9cc3b0e",
+          "size": 9622129
+        }
+      ]
+    },
+    {
+      "id": "05-obsessed-over-camera",
+      "version": "1.0.0",
+      "kind": "theme",
+      "tag": "theme-05-obsessed-over-camera-1.0.0",
+      "assets": [
+        {
+          "name": "05-obsessed-over-camera-1.0.0.noctheme",
+          "path": "addons/distribution/05-obsessed-over-camera/1.0.0/05-obsessed-over-camera-1.0.0.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-05-obsessed-over-camera-1.0.0/05-obsessed-over-camera-1.0.0.noctheme",
+          "sha256": "53dafc8c6727167588f4cdb0cb1b9b92b2f571de6c106fb3c5614e22cf4cf3e1",
+          "size": 4269054
+        }
+      ]
+    },
+    {
+      "id": "endfield-dark",
+      "version": "1.5.0",
+      "kind": "theme",
+      "tag": "theme-endfield-dark-1.5.0",
+      "assets": [
+        {
+          "name": "endfield-dark-1.5.0.noctheme",
+          "path": "addons/distribution/endfield-dark/1.5.0/endfield-dark-1.5.0.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-dark-1.5.0/endfield-dark-1.5.0.noctheme",
+          "sha256": "b0d692499fe56ed7108bdae79a63bb788d8503c0d6462d741751e6867310991a",
+          "size": 1544011
+        }
+      ]
+    },
+    {
+      "id": "endfield-dark",
+      "version": "1.5.1",
+      "kind": "theme",
+      "tag": "theme-endfield-dark-1.5.1",
+      "assets": [
+        {
+          "name": "endfield-dark-1.5.1.noctheme",
+          "path": "addons/distribution/endfield-dark/1.5.1/endfield-dark-1.5.1.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-dark-1.5.1/endfield-dark-1.5.1.noctheme",
+          "sha256": "e7ec655cbb90c0e8ede6fe67d301cbee4ae349dee0dde8e612476ce4e1213aec",
+          "size": 1544008
+        }
+      ]
+    },
+    {
+      "id": "endfield-dark",
+      "version": "1.5.3",
+      "kind": "theme",
+      "tag": "theme-endfield-dark-1.5.3",
+      "assets": [
+        {
+          "name": "endfield-dark-1.5.3.noctheme",
+          "path": "addons/distribution/endfield-dark/1.5.3/endfield-dark-1.5.3.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-dark-1.5.3/endfield-dark-1.5.3.noctheme",
+          "sha256": "f5bb7d79f5be2d59cd6d52c8fac4d8706798acfb677ebca5419e24ecd8bfa436",
+          "size": 1544008
+        },
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/endfield-dark/1.5.3/metadata.json",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-dark-1.5.3/metadata.json",
+          "sha256": "f2821641de8e04ae7a716c9532326c3faaa71a179a2eb5ee51be9aacd47de9e0",
+          "size": 53
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/endfield-dark/1.5.3/preview.webm",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-dark-1.5.3/preview.webm",
+          "sha256": "5169a8f22bfad9cf0a0551a5af54416f8b710939d74697964477fe292b84e9a8",
+          "size": 612782
+        }
+      ]
+    },
+    {
+      "id": "endfield-light",
+      "version": "1.5.0",
+      "kind": "theme",
+      "tag": "theme-endfield-light-1.5.0",
+      "assets": [
+        {
+          "name": "endfield-light-1.5.0.noctheme",
+          "path": "addons/distribution/endfield-light/1.5.0/endfield-light-1.5.0.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-light-1.5.0/endfield-light-1.5.0.noctheme",
+          "sha256": "c347685f7744a3d8c67568b587fc193a9aa7d5aaf39537f1c147d121211d1555",
+          "size": 1555810
+        }
+      ]
+    },
+    {
+      "id": "endfield-light",
+      "version": "1.5.1",
+      "kind": "theme",
+      "tag": "theme-endfield-light-1.5.1",
+      "assets": [
+        {
+          "name": "endfield-light-1.5.1.noctheme",
+          "path": "addons/distribution/endfield-light/1.5.1/endfield-light-1.5.1.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-light-1.5.1/endfield-light-1.5.1.noctheme",
+          "sha256": "b34a8c00dac524a02bed1b9ffe3c010bdbec298d71b27bcb6a42955ad8347b25",
+          "size": 1555807
+        }
+      ]
+    },
+    {
+      "id": "endfield-light",
+      "version": "1.5.3",
+      "kind": "theme",
+      "tag": "theme-endfield-light-1.5.3",
+      "assets": [
+        {
+          "name": "endfield-light-1.5.3.noctheme",
+          "path": "addons/distribution/endfield-light/1.5.3/endfield-light-1.5.3.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-light-1.5.3/endfield-light-1.5.3.noctheme",
+          "sha256": "482aa4ca0b42dc57313e5272c50ed43d4531529f5ce3321703ef80005017aa51",
+          "size": 1555807
+        },
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/endfield-light/1.5.3/metadata.json",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-light-1.5.3/metadata.json",
+          "sha256": "f2821641de8e04ae7a716c9532326c3faaa71a179a2eb5ee51be9aacd47de9e0",
+          "size": 53
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/endfield-light/1.5.3/preview.webm",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endfield-light-1.5.3/preview.webm",
+          "sha256": "c90ec0fe919f5e9376db0990ec307c7a6abbb34744c8f49db30c6b7101e0fc4d",
+          "size": 552636
+        }
+      ]
+    },
+    {
+      "id": "endministrator-fracture",
+      "version": "1.10.1",
+      "kind": "theme",
+      "tag": "theme-endministrator-fracture-1.10.1",
+      "assets": [
+        {
+          "name": "endministrator-fracture-1.10.1.noctheme",
+          "path": "addons/distribution/endministrator-fracture/1.10.1/endministrator-fracture-1.10.1.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endministrator-fracture-1.10.1/endministrator-fracture-1.10.1.noctheme",
+          "sha256": "bccceaaef2410861193ff2a8c8f17b3e97481697ba36d58770e9e99fcd46b165",
+          "size": 7965149
+        },
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/endministrator-fracture/1.10.1/metadata.json",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endministrator-fracture-1.10.1/metadata.json",
+          "sha256": "e08562d3bb02b247a366483620cf09bbf8dbb110a54539ee58eea4459d119016",
+          "size": 54
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/endministrator-fracture/1.10.1/preview.webm",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endministrator-fracture-1.10.1/preview.webm",
+          "sha256": "0be3c9d7d54db7a971dd2065595839af5ff169c70736b4fa60dfc0008ec4f993",
+          "size": 1167362
+        }
+      ]
+    },
+    {
+      "id": "endministrator-fracture",
+      "version": "1.12.0",
+      "kind": "theme",
+      "tag": "theme-endministrator-fracture-1.12.0",
+      "assets": [
+        {
+          "name": "endministrator-fracture-1.12.0.noctheme",
+          "path": "addons/distribution/endministrator-fracture/1.12.0/endministrator-fracture-1.12.0.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endministrator-fracture-1.12.0/endministrator-fracture-1.12.0.noctheme",
+          "sha256": "4525cda6343a9a93e81c9f26e84c3d811e8ba7cdbef45fc50ee6da8818206b72",
+          "size": 7970003
+        },
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/endministrator-fracture/1.12.0/metadata.json",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endministrator-fracture-1.12.0/metadata.json",
+          "sha256": "e08562d3bb02b247a366483620cf09bbf8dbb110a54539ee58eea4459d119016",
+          "size": 54
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/endministrator-fracture/1.12.0/preview.webm",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-endministrator-fracture-1.12.0/preview.webm",
+          "sha256": "2574bc94470119235b6ba2e2c1034486949c397eb0c462bf75b8ff8257a8258f",
+          "size": 1399642
+        }
+      ]
+    },
+    {
+      "id": "perlica-afterimage",
+      "version": "1.7.1",
+      "kind": "theme",
+      "tag": "theme-perlica-afterimage-1.7.1",
+      "assets": [
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/perlica-afterimage/1.7.1/metadata.json",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-perlica-afterimage-1.7.1/metadata.json",
+          "sha256": "7c0bb2038fc7a01f7903f3a737ea06b3abccf5e069a5c6019edf2ee7b95734ff",
+          "size": 40
+        },
+        {
+          "name": "perlica-afterimage-1.7.1.noctheme",
+          "path": "addons/distribution/perlica-afterimage/1.7.1/perlica-afterimage-1.7.1.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-perlica-afterimage-1.7.1/perlica-afterimage-1.7.1.noctheme",
+          "sha256": "3af6b039800171958479ab32de2be1035f7cfb88c793c64b05a7223f322951bb",
+          "size": 6176619
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/perlica-afterimage/1.7.1/preview.webm",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-perlica-afterimage-1.7.1/preview.webm",
+          "sha256": "4ff85bca1b9757d5d332299212cc41f1c6ca3c29fcc6c291039a07f7694cac92",
+          "size": 529070
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-dark",
+      "version": "1.2.1",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-dark-1.2.1",
+      "assets": [
+        {
+          "name": "rhodes-island-dark-1.2.1.noctheme",
+          "path": "addons/distribution/rhodes-island-dark/1.2.1/rhodes-island-dark-1.2.1.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-dark-1.2.1/rhodes-island-dark-1.2.1.noctheme",
+          "sha256": "31242ac595a5dc7ed3dc751042935033e7431912292b57cd82da85d99f63f2b2",
+          "size": 1301836
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-dark",
+      "version": "1.2.2",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-dark-1.2.2",
+      "assets": [
+        {
+          "name": "rhodes-island-dark-1.2.2.noctheme",
+          "path": "addons/distribution/rhodes-island-dark/1.2.2/rhodes-island-dark-1.2.2.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-dark-1.2.2/rhodes-island-dark-1.2.2.noctheme",
+          "sha256": "600416f5b98f1a1fac965cc2f32437ba66e1ace4e5d28e2ac6cc5d690106ef3d",
+          "size": 1301833
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-dark",
+      "version": "1.2.3",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-dark-1.2.3",
+      "assets": [
+        {
+          "name": "rhodes-island-dark-1.2.3.noctheme",
+          "path": "addons/distribution/rhodes-island-dark/1.2.3/rhodes-island-dark-1.2.3.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-dark-1.2.3/rhodes-island-dark-1.2.3.noctheme",
+          "sha256": "8a0061c22c6f40a0e7354cd9668e160aac1be0b485f28755a247e8875dceebf5",
+          "size": 1301893
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-dark",
+      "version": "1.2.4",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-dark-1.2.4",
+      "assets": [
+        {
+          "name": "rhodes-island-dark-1.2.4.noctheme",
+          "path": "addons/distribution/rhodes-island-dark/1.2.4/rhodes-island-dark-1.2.4.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-dark-1.2.4/rhodes-island-dark-1.2.4.noctheme",
+          "sha256": "4552c0ae351b69fe4f0694e3cfa0736a38bf5bc6cbf6d09c54f6d58819398a51",
+          "size": 1301996
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-dark",
+      "version": "1.2.7",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-dark-1.2.7",
+      "assets": [
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/rhodes-island-dark/1.2.7/metadata.json",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-dark-1.2.7/metadata.json",
+          "sha256": "f2821641de8e04ae7a716c9532326c3faaa71a179a2eb5ee51be9aacd47de9e0",
+          "size": 53
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/rhodes-island-dark/1.2.7/preview.webm",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-dark-1.2.7/preview.webm",
+          "sha256": "870190cc752afd92e51b2cc217aae1208e9d3b9880d224a41fc41ebe5e4e2048",
+          "size": 368233
+        },
+        {
+          "name": "rhodes-island-dark-1.2.7.noctheme",
+          "path": "addons/distribution/rhodes-island-dark/1.2.7/rhodes-island-dark-1.2.7.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-dark-1.2.7/rhodes-island-dark-1.2.7.noctheme",
+          "sha256": "0be630108fc78bce6e841ae9a518064f41fe726c28e414a0da105389290764ce",
+          "size": 1301996
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-light",
+      "version": "1.2.1",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-light-1.2.1",
+      "assets": [
+        {
+          "name": "rhodes-island-light-1.2.1.noctheme",
+          "path": "addons/distribution/rhodes-island-light/1.2.1/rhodes-island-light-1.2.1.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-light-1.2.1/rhodes-island-light-1.2.1.noctheme",
+          "sha256": "5dd64f25b6a1a284afc6d348b32cd40080423fca8bc274656cbfe27a690c322c",
+          "size": 1303024
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-light",
+      "version": "1.2.2",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-light-1.2.2",
+      "assets": [
+        {
+          "name": "rhodes-island-light-1.2.2.noctheme",
+          "path": "addons/distribution/rhodes-island-light/1.2.2/rhodes-island-light-1.2.2.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-light-1.2.2/rhodes-island-light-1.2.2.noctheme",
+          "sha256": "b4882d02675164eed79bb20bc7876521904db9c9fbaa8c459d6b0dd9f2f20360",
+          "size": 1303021
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-light",
+      "version": "1.2.3",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-light-1.2.3",
+      "assets": [
+        {
+          "name": "rhodes-island-light-1.2.3.noctheme",
+          "path": "addons/distribution/rhodes-island-light/1.2.3/rhodes-island-light-1.2.3.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-light-1.2.3/rhodes-island-light-1.2.3.noctheme",
+          "sha256": "2747a5d47af698b2fe6daeebbd48338ff056f1a5f14059d9c3ed2cadfb86d487",
+          "size": 1303081
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-light",
+      "version": "1.2.4",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-light-1.2.4",
+      "assets": [
+        {
+          "name": "rhodes-island-light-1.2.4.noctheme",
+          "path": "addons/distribution/rhodes-island-light/1.2.4/rhodes-island-light-1.2.4.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-light-1.2.4/rhodes-island-light-1.2.4.noctheme",
+          "sha256": "668596a7b1bf806e137ffa26d4726b535a38b8aaaa7ae4d6165412799cf2e579",
+          "size": 1303184
+        }
+      ]
+    },
+    {
+      "id": "rhodes-island-light",
+      "version": "1.2.7",
+      "kind": "theme",
+      "tag": "theme-rhodes-island-light-1.2.7",
+      "assets": [
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/rhodes-island-light/1.2.7/metadata.json",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-light-1.2.7/metadata.json",
+          "sha256": "f2821641de8e04ae7a716c9532326c3faaa71a179a2eb5ee51be9aacd47de9e0",
+          "size": 53
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/rhodes-island-light/1.2.7/preview.webm",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-light-1.2.7/preview.webm",
+          "sha256": "4382bec71d13ef5e710eb76094d43851b067157a82c2aa12e4cdb5ad8832728b",
+          "size": 370817
+        },
+        {
+          "name": "rhodes-island-light-1.2.7.noctheme",
+          "path": "addons/distribution/rhodes-island-light/1.2.7/rhodes-island-light-1.2.7.noctheme",
+          "url": "https://github.com/PleaseSuffer/NoctuneStore/releases/download/theme-rhodes-island-light-1.2.7/rhodes-island-light-1.2.7.noctheme",
+          "sha256": "e2de5bb50021c0d2ad6f9d76f55ede8f0d9d484f4f1ccf91c5a4768ea94d401a",
+          "size": 1303184
+        }
+      ]
+    }
+  ]
+}
