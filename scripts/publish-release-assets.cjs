@@ -9,7 +9,13 @@ const { verify } = require('./verify-store.cjs');
 const gh = async args => (await execFile('gh', args, { cwd: root, timeout: 180000, maxBuffer: 4 * 1024 * 1024 })).stdout;
 async function lookup(tag) {
     try { return JSON.parse(await gh(['api', `repos/${config.repository}/releases/tags/${tag}`])); }
-    catch (error) { if (/HTTP 404/.test(error.stderr || '')) return null; throw error; }
+    catch (error) {
+        if (!/HTTP 404/.test(error.stderr || '')) throw error;
+        // A draft can exist before GitHub creates its tag. The tag endpoint then
+        // returns 404; the authenticated release list still includes the draft.
+        const pages = JSON.parse(await gh(['api', `repos/${config.repository}/releases?per_page=100`, '--paginate', '--slurp']));
+        return pages.flat().find(release => release.tag_name === tag) || null;
+    }
 }
 function checkAsset(expected, actual) {
     assert.equal(actual.size, expected.size, 'Remote asset size: ' + expected.url);
