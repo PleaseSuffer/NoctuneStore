@@ -116,9 +116,9 @@ await api.i18n.register({
 ```
 
 Язык доступен в настройках после включения расширения. Пример:
-[addons/examples/language-pack](../addons/examples/language-pack/manifest.json).
-Ключи приложения находятся в [ru_RU.json](../src/shared/locales/ru_RU.json)
-и [en_US.json](../src/shared/locales/en_US.json).
+[addons/examples/language-pack](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/addons/examples/language-pack/manifest.json).
+Ключи приложения находятся в [ru_RU.json](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/src/shared/locales/ru_RU.json)
+и [en_US.json](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/src/shared/locales/en_US.json).
 
 Ограничения реестра:
 

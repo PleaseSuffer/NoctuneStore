@@ -10,9 +10,8 @@
   "scripts": {
     "verify": "node scripts/verify-store.cjs",
     "test": "node --test tests/store.test.cjs",
-    "inventory": "node scripts/release-inventory.cjs",
-    "publish:assets": "node scripts/publish-release-assets.cjs",
-    "verify:remote": "node scripts/publish-release-assets.cjs --verify-only",
+    "inventory": "node scripts/inventory.cjs",
+    "verify:remote": "node scripts/verify-remote.cjs",
     "build": "electron scripts/build-catalogs.cjs"
   },
   "devDependencies": {

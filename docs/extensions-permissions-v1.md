@@ -358,7 +358,7 @@ OAuth-токены остаются в main, а `oauth.status` сообщает 
 
 ## Пример
 
-[Мастерская SDK 1](../addons/examples/service-workbench/README.md) демонстрирует
+[Мастерская SDK 1](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/addons/examples/service-workbench/README.md) демонстрирует
 панель, условные поля, защищённый профиль, каталог, изменения плейлистов,
 цветовую схему, источник текста и команду для горячих клавиш.
 Это учебные данные и заглушка сервера, без настоящей интеграции музыкального сервиса.

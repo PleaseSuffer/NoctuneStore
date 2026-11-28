@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { app, nativeImage } = require('electron');
-const { root, inventory } = require('./release-inventory.cjs');
+const { root, inventory } = require('./inventory.cjs');
 app.whenReady().then(async () => {
     const [keyFile, ...extra] = process.argv.slice(2).filter(arg => !arg.startsWith('--ozone-platform=') && arg !== '--disable-gpu');
     if (!keyFile || extra.length) throw new Error('Usage: npm run build -- /absolute/path/outside/repository/private.pem');

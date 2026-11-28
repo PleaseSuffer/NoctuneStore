@@ -2,10 +2,6 @@ node_modules/
 .development/
 .artifacts/
 .local/
-addons/distribution/
-addons/previews/**/*.webm
-*.noctaddon
-*.noctheme
 *.log
 .env
 .env.*
@@ -16,3 +12,14 @@ addons/previews/**/*.webm
 *.keystore
 AGENTS.md
 AGENTS.override.md
+
+# Local exports and experiments
+addons/packages/
+themes/packages/
+themes/user/
+*.noctaddon
+*.noctheme
+*.webm
+!addons/distribution/**/*.noctaddon
+!addons/distribution/**/*.noctheme
+!addons/previews/**/preview.webm

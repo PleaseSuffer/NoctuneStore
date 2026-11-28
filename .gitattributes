@@ -1,0 +1,6 @@
+* text=auto eol=lf
+addons/official/** text=auto eol=crlf
+*.noctaddon -text
+*.noctheme -text
+*.webm -text
+addons/previews/**/metadata.json -text

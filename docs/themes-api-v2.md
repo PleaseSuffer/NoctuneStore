@@ -4,7 +4,7 @@ API v2 расширяет SDK тем переносимыми поверхнос
 
 ## Быстрый старт
 
-Готовый минимальный пример и инструкция находятся в [themes/examples/api-v2](../themes/examples/api-v2/README.md). Скопируйте его в локальную папку `themes/user/my-theme`, измените `manifest.id`, название и PNG-слои, затем откройте тему в плеере. Для распространения упакуйте её:
+Готовый минимальный пример и инструкция находятся в [themes/examples/api-v2](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/themes/examples/api-v2/README.md). Скопируйте его в локальную папку `themes/user/my-theme`, измените `manifest.id`, название и PNG-слои, затем откройте тему в плеере. Для распространения упакуйте её:
 
 ```powershell
 node scripts/pack-scene-theme.cjs themes/user/my-theme themes/user/my-theme.noctheme
@@ -210,6 +210,7 @@ Slider проверяется, округляется к step от min и огр
 
 ```powershell
 npm test
+cd /path/to/NoctunePlayer
 node scripts/generate-v2-example-assets.cjs
 node scripts/pack-scene-theme.cjs themes/examples/api-v2 themes/packages/api-v2-demo.noctheme
 ```
@@ -220,11 +221,11 @@ node scripts/pack-scene-theme.cjs themes/examples/api-v2 themes/packages/api-v2-
 
 В эту версию контракта не входят отдельный редактор композиции с проигрыванием музыки и курсором, projectivePlane, обработчики кликов/клавиатурных событий, crossfade, откат файлов пакета после неудачного обновления, независимые маски прядей, пресеты обмена и автоматический профиль качества. Позиция курсора доступна снимком в `frame.pointer`; готовой перспективной проекции SDK не предоставляет. Проверка импорта с превью уже существует; безопасное переключение после первого кадра относится к активной сцене и не является дисковым откатом установленного пакета.
 
-Оптимизации границ персонажа, статичной позы, отражающих полос и количества Path2D требуют отдельных сравнительных измерений. Добавленные кеши имеют лимиты и функциональные проверки; численный прирост FPS/p95 не заявляется. Перед выпуском нужны замеры на целевых устройствах и визуальная проверка авторских тем «Эхо заката» и «Память воды» с реальной музыкой.
+Производительность зависит от сложности сцены и устройства. Измеряйте FPS и p95 на целевых устройствах с типичными аудиоданными.
 
 ## Язык интерфейса
 
-Подписи параметров выбираются по текущему языку Noctune. Для метаданных можно задать `manifest.localization`: см. [локализацию](localization.md).
+Подписи параметров выбираются по текущему языку Noctune. Для метаданных можно задать `manifest.localization`: см. [локализацию](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/docs/localization.md).
 
 ```json
 "name": "theme.name",

@@ -5,10 +5,10 @@ const config = require('./store-config.cjs');
 const root = path.resolve(__dirname, '..');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 async function inventory() {
-    let previous = { format: 'noctune-store-assets', formatVersion: 1, releases: [] };
-    try { previous = JSON.parse(await fs.readFile(path.join(root, 'releases.json'), 'utf8')); }
+    let previous = { format: 'noctune-store-assets', formatVersion: 2, versions: [] };
+    try { previous = JSON.parse(await fs.readFile(path.join(root, 'inventory.json'), 'utf8')); }
     catch (error) { if (error.code !== 'ENOENT') throw error; }
-    const releases = new Map(previous.releases.map(item => [item.tag, item]));
+    const releases = new Map(previous.versions.map(item => [config.versionId(item), item]));
     const directory = path.join(root, 'addons/distribution');
     for (const id of await fs.readdir(directory)) {
         if (!(await fs.lstat(path.join(directory, id))).isDirectory()) continue;
@@ -17,15 +17,16 @@ async function inventory() {
             for (const file of await fs.readdir(path.join(directory, id, version))) {
                 if (!/\.(noctaddon|noctheme)$/.test(file)) continue;
                 const kind = file.endsWith('.noctheme') ? 'theme' : 'extension';
-                const entry = { id, version, kind }, tag = config.releaseTag(entry);
-                const release = releases.get(tag) || { ...entry, tag, assets: [] };
+                const entry = { id, version, kind }, tag = config.versionId(entry);
+                const release = releases.get(tag) || { ...entry, assets: [] };
                 if (file !== config.packageName(entry)) throw new Error('Unexpected package filename: ' + file);
                 async function add(relative, name) {
                     const bytes = await fs.readFile(path.join(root, relative));
-                    const asset = { name, path: relative, url: `${config.releaseUrl(entry)}/${name}`, sha256: hash(bytes), size: bytes.length };
+                    const asset = { name, path: relative, url: config.rawRoot + relative, sha256: hash(bytes), size: bytes.length };
                     const old = release.assets.find(item => item.name === name);
                     if (old && (old.sha256 !== asset.sha256 || old.size !== asset.size)) throw new Error('Published asset changed: ' + asset.url);
                     if (!old) release.assets.push(asset);
+                    else Object.assign(old, asset);
                 }
                 await add(`addons/distribution/${id}/${version}/${file}`, file);
                 const preview = `addons/previews/${id}/${version}`;
@@ -40,9 +41,9 @@ async function inventory() {
             }
         }
     }
-    const next = { format: previous.format, formatVersion: 1, releases: [...releases.values()].sort((a, b) => a.tag.localeCompare(b.tag)) };
-    await fs.writeFile(path.join(root, 'releases.json'), JSON.stringify(next, null, 2) + '\n');
-    console.log(`Inventory: ${next.releases.length} releases, ${next.releases.reduce((n, r) => n + r.assets.length, 0)} assets`);
+    const next = { format: previous.format, formatVersion: 2, versions: [...releases.values()].sort((a, b) => config.versionId(a).localeCompare(config.versionId(b))) };
+    await fs.writeFile(path.join(root, 'inventory.json'), JSON.stringify(next, null, 2) + '\n');
+    console.log(`Inventory: ${next.versions.length} versions, ${next.versions.reduce((n, r) => n + r.assets.length, 0)} assets`);
     return next;
 }
 module.exports = { inventory, hash, root };
