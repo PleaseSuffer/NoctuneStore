@@ -41,6 +41,8 @@ npm run verify
 - [Анимированные превью](docs/theme-animated-previews.md)
 - [Предложить дополнение](https://github.com/PleaseSuffer/NoctuneStore/issues/new?template=extension-submission.yml)
 
+Порядок подачи и рассмотрения заявок: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Лицензии и авторство
 
 Основная лицензия — [MIT](LICENSE). Отдельные материалы имеют собственные условия в `SOURCES.txt`, README и `license.txt`. Официальные материалы используют имя `Noctune`; проектные материалы сообщества — `Noctune Community`. Сторонние авторы сохраняют своё имя. Статус издателя определяется подписью и каналом каталога, а не именем автора.

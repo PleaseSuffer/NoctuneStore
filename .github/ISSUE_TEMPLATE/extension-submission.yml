@@ -1,80 +1,126 @@
-name: Extension or theme catalog submission
-description: Submit an extension or theme for manual community catalog review.
-title: "[Catalog] "
+name: Заявка на добавление расширения или темы
+description: Предложите дополнение для ручной проверки и добавления в каталог сообщества.
+title: "[Каталог] "
 body:
   - type: markdown
     attributes:
-      value: "Submissions are reviewed manually. Submission does not publish a package or make it official. Do not include private keys, tokens or user data."
+      value: |
+        Заполните заявку для новой версии или нового дополнения.
+        Заявка не публикует пакет автоматически и не делает его официальным.
+        Не прикладывайте закрытые ключи, токены, музыку или пользовательские данные.
+        Правила: https://github.com/PleaseSuffer/NoctuneStore/blob/main/docs/extensions-publishing.md
   - type: dropdown
     id: kind
     attributes:
-      label: Package type
+      label: Тип дополнения
       options:
-        - Extension or integration (.noctaddon)
-        - Interactive theme (.noctheme)
+        - Расширение (.noctaddon)
+        - Интеграция с сервисом (.noctaddon)
+        - Интерактивная тема (.noctheme)
+    validations:
+      required: true
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: Тип заявки
+      options:
+        - Новое дополнение
+        - Обновление опубликованного дополнения
     validations:
       required: true
   - type: input
     id: addon-id
     attributes:
-      label: Extension or theme ID
-      placeholder: my-extension
+      label: ID дополнения
+      description: Стабильный ID из manifest.json.
+      placeholder: my-addon
     validations:
       required: true
   - type: input
     id: repository
     attributes:
-      label: Public source repository
+      label: Публичные исходники
       placeholder: https://github.com/OWNER/REPOSITORY
+    validations:
+      required: true
+  - type: input
+    id: source-ref
+    attributes:
+      label: Коммит или тег исходников
+      description: Укажите точную версию исходников, из которых собран пакет.
     validations:
       required: true
   - type: input
     id: package
     attributes:
-      label: Release package URL (.noctaddon or .noctheme)
-      placeholder: https://github.com/OWNER/REPOSITORY/releases/download/TAG/my-extension.noctaddon
+      label: Прямая HTTPS-ссылка на пакет
+      description: Ссылка на файл .noctaddon или .noctheme, например GitHub Raw. Создавать отдельный GitHub Release не обязательно.
+      placeholder: https://raw.githubusercontent.com/OWNER/REPOSITORY/main/packages/my-addon-1.0.0.noctaddon
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Version, revision (extensions only) and minimum Noctune version
-      placeholder: "1.0.0, revision 1, Noctune 1.4.0"
+      label: Версия, revision и совместимость
+      description: Укажите version и минимальную версию Noctune. Для расширений также укажите revision.
+      placeholder: "version 1.0.0, revision 1, Noctune >= 1.4.1"
     validations:
       required: true
   - type: input
     id: license
     attributes:
-      label: License and license file URL
+      label: Лицензия и ссылка на её текст
+      description: Для сторонней графики и других ресурсов также укажите источники и условия использования.
     validations:
       required: true
   - type: input
     id: sha256
     attributes:
-      label: Package SHA-256
+      label: SHA-256 пакета
+      description: Контрольная сумма точного файла по ссылке выше.
     validations:
       required: true
   - type: input
     id: publisher
     attributes:
-      label: Publisher public key fingerprint, if signed (SHA-256 of Ed25519 SPKI)
+      label: Отпечаток публичного ключа издателя
+      description: Для подписанного расширения — SHA-256 публичного Ed25519 SPKI. Для неподписанной темы оставьте поле пустым. Закрытый ключ не прикладывайте.
   - type: textarea
     id: description
     attributes:
-      label: Features and settings
+      label: Назначение и настройки
+      description: Что делает дополнение и как им пользоваться?
     validations:
       required: true
   - type: textarea
     id: permissions
     attributes:
-      label: Permissions, domains and data handling
-      description: Explain each permission, authentication, storage and network access.
+      label: Разрешения и обработка данных
+      description: Для расширения объясните каждое право, домены, авторизацию и хранение данных. Для темы без таких возможностей напишите «Не требуется».
     validations:
       required: true
   - type: textarea
     id: verification
     attributes:
-      label: Build instructions and validation
-      description: Source tag or commit, reproducible packaging steps, tested platforms and known limitations.
+      label: Сборка и проверка
+      description: Команды упаковки, версия Noctune, проверенные платформы и известные ограничения.
     validations:
       required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Скриншоты или видео
+      description: Для темы покажите её вид в плеере. Не включайте личные данные или музыку.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Перед отправкой
+      options:
+        - label: Исходники и пакет доступны по указанным ссылкам.
+          required: true
+        - label: Указаны лицензии и источники сторонних ресурсов.
+          required: true
+        - label: Пакет не содержит закрытых ключей, токенов и пользовательских данных.
+          required: true
+        - label: Я понимаю, что заявка проходит ручную проверку.
+          required: true

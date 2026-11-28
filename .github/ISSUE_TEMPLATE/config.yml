@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ошибка в плеере Noctune
+    url: https://github.com/PleaseSuffer/NoctunePlayer/issues
+    about: Ошибки приложения и предложения по его работе.

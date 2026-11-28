@@ -11,7 +11,7 @@ addons/previews/<id>/<version>/preview.webm
 addons/previews/<id>/<version>/metadata.json
 ```
 
-Файлы доступны через `https://raw.githubusercontent.com/PleaseSuffer/NoctuneStore/main/` с соответствующим путём. Обновления публикуются обычным изменением репозитория; GitHub Releases и Git LFS не требуются. Исторические Releases сохраняются как архив, новые каталоги на них не ссылаются.
+Файлы доступны через `https://raw.githubusercontent.com/PleaseSuffer/NoctuneStore/main/` с соответствующим путём. Обновления публикуются обычным изменением репозитория; GitHub Releases и Git LFS не требуются. Каталоги ссылаются непосредственно на версионные файлы в репозитории.
 
 Опубликованные файлы нельзя заменять или удалять. Для изменения темы увеличьте `version`; для расширения — `version` и `revision`. Это относится и к README, лицензии, автору и ресурсам внутри пакета. Замена видео требует новой версии темы.
 
@@ -61,3 +61,5 @@ node scripts/create-addon-release.cjs /path/to/addon-1.0.0.noctaddon https://exa
 Это файл протокола обновлений, отдельный от GitHub Releases. Его адрес указывается в `manifest.update.url` до упаковки. Сначала публикуется пакет, затем файл обновлений. Новые разрешения требуют согласия в установщике.
 
 Отправьте [заявку](https://github.com/PleaseSuffer/NoctuneStore/issues/new?template=extension-submission.yml) с исходниками, пакетом, лицензией, SHA-256, отпечатком издателя и объяснением прав. Добавление в каталог выполняется после проверки. Удаление карточки не удаляет установленное дополнение.
+
+Порядок подачи заявки: [CONTRIBUTING.md](../CONTRIBUTING.md).
