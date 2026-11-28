@@ -49,7 +49,8 @@ async function publish(verifyOnly = false) {
             for (const asset of release.assets) checkAsset(asset, remote.assets.find(item => item.name === asset.name));
             if (remote.draft) {
                 if (verifyOnly) throw new Error('Release is still a draft: ' + release.tag);
-                await gh(['release', 'edit', release.tag, '--repo', config.repository, '--draft=false', '--latest=false']);
+                // Address the verified release by ID: drafts need not have a tag yet.
+                await gh(['api', '--method', 'PATCH', `repos/${config.repository}/releases/${remote.id}`, '-F', 'draft=false', '-f', 'make_latest=false']);
             }
             console.log(`Verified${verifyOnly ? '' : ' and published'}: ${release.tag}`);
         }
