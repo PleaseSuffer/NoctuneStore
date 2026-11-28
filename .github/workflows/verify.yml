@@ -1,6 +1,7 @@
 name: Verify store
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
