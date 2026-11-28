@@ -2,25 +2,25 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const config = require('./store-config.cjs');
-const { root, hash } = require('./release-inventory.cjs');
+const { root, hash } = require('./inventory.cjs');
 const p = require('../src/main/addons/package');
 const themes = require('../src/main/scene-themes');
-async function verify({ requireLocal = false, requireStoreUrls = false } = {}) {
+async function verify({ requireLocal = true, requireStoreUrls = true } = {}) {
     const read = async file => JSON.parse(await fs.readFile(path.join(root, file), 'utf8'));
-    const inventory = await read('releases.json');
+    const inventory = await read('inventory.json');
     assert.equal(inventory.format, 'noctune-store-assets');
-    assert.equal(inventory.formatVersion, 1);
+    assert.equal(inventory.formatVersion, 2);
     const assets = new Map(), tags = new Set();
     let localCount = 0;
-    for (const release of inventory.releases) {
-        assert.equal(release.tag, config.releaseTag(release));
-        assert(!tags.has(release.tag), 'Duplicate release'); tags.add(release.tag);
+    for (const release of inventory.versions) {
+        const tag = config.versionId(release);
+        assert(!tags.has(tag), 'Duplicate release'); tags.add(tag);
         for (const asset of release.assets) {
             const isPackage = asset.name === config.packageName(release);
             assert(isPackage || release.kind === 'theme' && ['preview.webm', 'metadata.json'].includes(asset.name));
             const expectedPath = isPackage ? `addons/distribution/${release.id}/${release.version}/${asset.name}` : `addons/previews/${release.id}/${release.version}/${asset.name}`;
             assert.equal(asset.path, expectedPath);
-            assert.equal(asset.url, `${config.releaseUrl(release)}/${asset.name}`);
+            assert.equal(asset.url, config.rawRoot + asset.path);
             assert.match(asset.sha256, /^[a-f0-9]{64}$/);
             assert(Number.isSafeInteger(asset.size) && asset.size > 0);
             assert(!assets.has(asset.url), 'Duplicate asset'); assets.set(asset.url, asset);
@@ -60,8 +60,8 @@ async function verify({ requireLocal = false, requireStoreUrls = false } = {}) {
             if (name === 'previews') assert.equal(asset.size, entry.size);
         }
     }
-    console.log(`PASS: ${tags.size} releases, ${assets.size} assets, ${localCount} local files; three signed catalogs match the inventory. Legacy catalog URLs: ${legacyCount}.`);
+    console.log(`PASS: ${tags.size} versions, ${assets.size} assets, ${localCount} local files; three signed catalogs match the inventory. Legacy catalog URLs: ${legacyCount}.`);
     return inventory;
 }
 module.exports = { verify };
-if (require.main === module) verify({ requireLocal: process.argv.includes('--require-local'), requireStoreUrls: process.argv.includes('--require-store-urls') }).catch(error => { console.error(error); process.exitCode = 1; });
+if (require.main === module) verify({ requireLocal: true, requireStoreUrls: !process.argv.includes('--allow-legacy-urls') }).catch(error => { console.error(error); process.exitCode = 1; });

@@ -4,12 +4,12 @@ const path = require('node:path');
 const p = require('../src/main/addons/package');
 const publisher = require('../src/shared/addon-publishers');
 const config = require('./store-config.cjs');
-const { root } = require('./release-inventory.cjs');
+const { root } = require('./inventory.cjs');
 const { verify } = require('./verify-store.cjs');
 async function migrate(keyFile) {
     const relative = path.relative(await fs.realpath(root), await fs.realpath(keyFile));
     if (!relative.startsWith('..' + path.sep) && !path.isAbsolute(relative)) throw new Error('Signing key must be outside the repository');
-    await verify();
+    await verify({ requireStoreUrls: false });
     const privateKey = await fs.readFile(keyFile, 'utf8');
     const signer = p.signingIdentity(p.sign({}, privateKey), true);
     if (publisher(signer) !== 'Noctune') throw new Error('Key is not pinned as a Noctune publisher');

@@ -17,7 +17,7 @@
 возврат предыдущей версии и удаление вместе с данными. Установка новой версии
 из файла тоже считается обновлением, если совпадает ID и издатель.
 Кнопка «Магазин расширений» открывает отдельное окно с официальным каталогом
-GitHub и заглушкой пользовательского каталога. Установка по введённой вручную
+и каталогом сообщества. Установка по введённой вручную
 ссылке принимает непосредственно пакет, а не HTML-страницу релиза.
 Порядок распространения и требования к заявкам описаны в
 [публикации расширений](extensions-publishing.md).
@@ -43,8 +43,8 @@ my-addon/
 Текстовые файлы читаются через `api.readText()`, двоичные — через `api.assets`. JavaScript нужно собрать в один входной
 файл: загрузчика npm/CommonJS/ES-модулей в SDK 1 нет.
 
-Пример: [track-info](../addons/examples/track-info/manifest.json).
-Соберите демонстрационный пакет из исходников: `node scripts/pack-addon.cjs addons/examples/track-info addons/packages/track-info-demo.noctaddon`.
+Пример: [track-info](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/addons/examples/track-info/manifest.json).
+Примеры addons/examples доступны в репозитории NoctunePlayer. Скачайте исходники примера перед упаковкой: `node scripts/pack-addon.cjs addons/examples/track-info addons/packages/track-info-demo.noctaddon`.
 Каталог `addons/packages/` содержит локальные результаты сборки и исключён из Git.
 Схема для редакторов: [manifest.schema.json](../addons/manifest.schema.json).
 Окончательную проверку, включая существование файлов и совместимость версий,
@@ -1041,7 +1041,7 @@ await api.appearance.persist(); // Отдельное право; сохрани
   клавиш. Пользователь назначает сочетание. Расширение не получает события клавиатуры,
   не ставит системный перехват и не вызывает команды других расширений.
 
-Полный рабочий пример: [Мастерская SDK 1](../addons/examples/service-workbench/README.md).
+Полный рабочий пример: [Мастерская SDK 1](https://github.com/PleaseSuffer/NoctunePlayer/blob/main/addons/examples/service-workbench/README.md).
 
 Минимальная регистрация источников метаданных локальных файлов:
 

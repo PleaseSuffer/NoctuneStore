@@ -133,6 +133,8 @@ api.clip(windowPolygons, () => {
 
 ## Проверки
 
+Следующие нативные проверки выполняются из репозитория NoctunePlayer. В NoctuneStore используйте npm test и npm run verify.
+
 ```powershell
 npm test
 .\node_modules\.bin\electron.cmd tests/native-scene-themes-probe.cjs
