@@ -381,6 +381,34 @@
       ]
     },
     {
+      "id": "mercury-dream",
+      "version": "1.4.1",
+      "kind": "theme",
+      "assets": [
+        {
+          "name": "mercury-dream-1.4.1.noctheme",
+          "path": "addons/distribution/mercury-dream/1.4.1/mercury-dream-1.4.1.noctheme",
+          "url": "https://raw.githubusercontent.com/PleaseSuffer/NoctuneStore/main/addons/distribution/mercury-dream/1.4.1/mercury-dream-1.4.1.noctheme",
+          "sha256": "02cd6c86b405b7336c6e005e574667e0fc65162c292e02629e2a868430219f4f",
+          "size": 976966
+        },
+        {
+          "name": "metadata.json",
+          "path": "addons/previews/mercury-dream/1.4.1/metadata.json",
+          "url": "https://raw.githubusercontent.com/PleaseSuffer/NoctuneStore/main/addons/previews/mercury-dream/1.4.1/metadata.json",
+          "sha256": "e08562d3bb02b247a366483620cf09bbf8dbb110a54539ee58eea4459d119016",
+          "size": 54
+        },
+        {
+          "name": "preview.webm",
+          "path": "addons/previews/mercury-dream/1.4.1/preview.webm",
+          "url": "https://raw.githubusercontent.com/PleaseSuffer/NoctuneStore/main/addons/previews/mercury-dream/1.4.1/preview.webm",
+          "sha256": "c1b5213fda81ba29f319f3cbf219817587bb1d239ab635a0d64b09fed6db1b5d",
+          "size": 450262
+        }
+      ]
+    },
+    {
       "id": "perlica-afterimage",
       "version": "1.7.1",
       "kind": "theme",

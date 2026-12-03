@@ -38,9 +38,19 @@ test('all current extension and theme sources produce valid package identities',
             if (!directory.isDirectory()) continue;
             const pkg = await (kind === 'theme' ? themes : p).packDirectory(path.join(root, relative, directory.name));
             const entry = (relative === 'addons/official' ? official : marketplace).entries.find(item => item.id === directory.name);
-            assert(entry, 'Source not found in catalog: ' + directory.name);
-            assert.equal(pkg.manifest.id, entry.id);
-            assert.equal(pkg.manifest.version, entry.version);
+            if (entry) {
+                assert.equal(pkg.manifest.id, entry.id);
+                assert.equal(pkg.manifest.version, entry.version);
+            } else {
+                // Versioned packages may be committed before the owner signs the catalog.
+                const inventory = require('../inventory.json');
+                const release = inventory.versions.find(item => item.kind === kind && item.id === directory.name && item.version === pkg.manifest.version);
+                assert(release, 'Unlisted source has no version inventory: ' + directory.name);
+                const asset = release.assets.find(item => item.name === config.packageName(release));
+                const bytes = Buffer.from(p.canonical(pkg));
+                assert.equal(asset.sha256, require('node:crypto').createHash('sha256').update(bytes).digest('hex'));
+                assert.equal(asset.size, bytes.length);
+            }
         }
     }
 });
@@ -94,4 +104,30 @@ test('store URLs bind kind, ID, version and filename to a raw repository path', 
         catalog.entries[0].packageUrl = transform(catalog.entries[0].packageUrl);
         assert.throws(() => validateCatalog(p.sign(catalog, key), () => 'Noctune'));
     }
+});
+
+test('theme cards preserve minimum player version and resolve default localized metadata', async () => {
+    const fs = require('node:fs/promises'), path = require('node:path'), os = require('node:os');
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), 'noctune-theme-cards-'));
+    try {
+        const source = path.resolve(__dirname, '../themes/official/mercury-dream');
+        await fs.cp(source, path.join(root, 'themes/official/mercury-dream'), { recursive: true });
+        const legacy = path.join(root, 'themes/official/legacy-example');
+        await fs.cp(source, legacy, { recursive: true });
+        const manifest = JSON.parse(await fs.readFile(path.join(legacy, 'manifest.json'), 'utf8'));
+        Object.assign(manifest, { id: 'legacy-example', name: 'Legacy example', description: 'Legacy theme without a minimum version' });
+        delete manifest.minNoctuneVersion; delete manifest.localization;
+        await fs.writeFile(path.join(legacy, 'manifest.json'), JSON.stringify(manifest));
+        const { privateKey } = require('node:crypto').generateKeyPairSync('ed25519');
+        await require('../scripts/publish-marketplace.cjs').publishMarketplace({
+            root, privateKey: privateKey.export({ format: 'pem', type: 'pkcs8' }), trustedPublisher: () => 'Noctune',
+            thumbnail: async () => 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==',
+        });
+        const catalog = JSON.parse(await fs.readFile(path.join(root, 'addons/catalog/marketplace.json'), 'utf8'));
+        const mercury = catalog.entries.find(item => item.id === 'mercury-dream');
+        assert.equal(mercury.minNoctuneVersion, '1.5.2');
+        assert.equal(mercury.name, 'Mercury Dream');
+        assert.match(mercury.description, /Soft background waves respond to bass/);
+        assert.equal(catalog.entries.find(item => item.id === 'legacy-example').minNoctuneVersion, '1.4.1');
+    } finally { await fs.rm(root, { recursive: true, force: true }); }
 });

@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const p = require('../src/main/addons/package');
 const themes = require('../src/main/scene-themes');
 const publisher = require('../src/shared/addon-publishers');
+const localization = require('../src/shared/addon-localization');
 const { CATALOG_FIELDS } = require('../src/main/addons/catalog');
 const { validateCatalog, packagePath } = require('../src/main/addons/marketplace');
 
@@ -42,7 +43,8 @@ async function publishMarketplace({root=path.resolve(__dirname,'..'),privateKey,
         }catch(error){if(error.code!=='ENOENT')throw error;}
       }
       const bytes=p.canonical(pkg),sha256=crypto.createHash('sha256').update(bytes).digest('hex');
-      const metadata=kind==='theme'?{id:m.id,name:m.name,description:m.description,author:m.author,version:m.version,type:'theme',apiVersion:pkg.apiVersion,minNoctuneVersion:'1.4.1'}:Object.fromEntries(CATALOG_FIELDS.filter(field=>m[field]!==undefined).map(field=>[field,m[field]]));
+      const labels=kind==='theme'?localization.manifest(m,m.localization?.defaultLocale):m;
+      const metadata=kind==='theme'?{id:m.id,name:labels.name,description:labels.description,author:m.author,version:m.version,type:'theme',apiVersion:pkg.apiVersion,minNoctuneVersion:m.minNoctuneVersion??'1.4.1'}:Object.fromEntries(CATALOG_FIELDS.filter(field=>m[field]!==undefined).map(field=>[field,m[field]]));
       const entry={...metadata,kind,channel,publisher:channel==='official'?identity:kind==='extension'?p.signingIdentity(pkg):null,sha256,artwork:{}};
       const old=previous?.entries.find(item=>item.id===m.id&&item.kind===kind);
       if(old && (p.compareVersions(m.version,old.version)<0 || old.sha256!==sha256 && (p.compareVersions(m.version,old.version)<=0 || kind==='extension' && m.revision<=old.revision) || p.compareVersions(m.version,old.version)===0 && (old.publisher!==entry.publisher || old.channel!==entry.channel)))throw new Error('Увеличьте версию изменённого пакета: '+m.id);

@@ -17,6 +17,7 @@ function validatePackage(value) {
     for (const key of ['name', 'description', 'author', 'version']) {
         if (typeof m[key] !== 'string' || m[key].length > (key === 'description' ? 1200 : 120)) fail((globalThis.noctuneI18n?.t("sceneThemes.invalidThemeDescription", {}) ?? "Некорректное описание темы"));
     }
+    if (m.minNoctuneVersion !== undefined && (typeof m.minNoctuneVersion !== 'string' || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(m.minNoctuneVersion) || compareThemeVersions(m.minNoctuneVersion, m.minNoctuneVersion) !== 0)) fail('Некорректная минимальная версия Noctune');
     if (!Number.isInteger(m.width) || !Number.isInteger(m.height) || m.width < 320 || m.height < 180 || m.width > 4096 || m.height > 4096) fail((globalThis.noctuneI18n?.t("sceneThemes.invalidSceneSize", {}) ?? "Некорректный размер сцены"));
     const color = c => typeof c === 'string' && /^#[\da-f]{6}$/i.test(c);
     if (!m.palette || !color(m.palette.accent) || !color(m.palette.background) || !Array.isArray(m.palette.gradient) || m.palette.gradient.length !== 3 || !m.palette.gradient.every(color)) fail((globalThis.noctuneI18n?.t("sceneThemes.invalidPalette", {}) ?? "Некорректная палитра"));
@@ -46,6 +47,7 @@ function validatePackage(value) {
     return { format: value.format, apiVersion: value.apiVersion, manifest: {
         id: m.id, name: m.name, description: m.description, author: m.author, version: m.version,
         ...(m.localization ? { localization: m.localization } : {}),
+        ...(m.minNoctuneVersion !== undefined ? { minNoctuneVersion: m.minNoctuneVersion } : {}),
         width: m.width, height: m.height, preview: m.preview,
         palette: { accent: m.palette.accent, background: m.palette.background, gradient: [...m.palette.gradient] },
         capabilities: { visualizer: m.capabilities.visualizer, motion: !!m.capabilities.motion },
@@ -56,6 +58,7 @@ function validatePackage(value) {
 function validateV2(m) {
     const runtimeRequirements = m.runtimeRequirements ?? { dom: false };
     if (!runtimeRequirements || typeof runtimeRequirements !== 'object' || Array.isArray(runtimeRequirements) || typeof runtimeRequirements.dom !== 'boolean' || Object.keys(runtimeRequirements).some(k => k !== 'dom')) fail((globalThis.noctuneI18n?.t("sceneThemes.runtimerequirementsAcceptsOnlyDomBoolean", {}) ?? "runtimeRequirements допускает только dom: boolean"));
+    if (m.capabilities.pointerDrag !== undefined && typeof m.capabilities.pointerDrag !== 'boolean') fail(globalThis.noctuneI18n?.t('sceneThemes.invalidThemeParameters') ?? 'Некорректные параметры темы');
     const visualizers = m.capabilities?.visualizers ?? [m.capabilities.visualizer];
     if (!Array.isArray(visualizers) || !visualizers.length || visualizers.length > 5 || !visualizers.every(v => ['bars', 'line', 'radial', 'character', 'none'].includes(v)) || new Set(visualizers).size !== visualizers.length) fail((globalThis.noctuneI18n?.t("sceneThemes.invalidVisualizerList", {}) ?? "Некорректный список визуализаторов"));
     if (!visualizers.includes(m.capabilities.visualizer) || visualizers.includes('none') && visualizers.length !== 1) fail((globalThis.noctuneI18n?.t("sceneThemes.visualizerListDoesNotMatchThePrimaryType", {}) ?? "Список визуализаторов не соответствует основному типу"));
@@ -87,7 +90,7 @@ function validateV2(m) {
     const quality = m.quality ?? 'balanced';
     if (!['low', 'balanced', 'high'].includes(quality)) fail((globalThis.noctuneI18n?.t("sceneThemes.invalidQualityProfile", {}) ?? "Некорректный профиль качества"));
     return { apiVersion: 2, runtimeRequirements: { dom: runtimeRequirements.dom }, parameterSchema, quality,
-        capabilities: { visualizer: m.capabilities.visualizer, visualizers: [...visualizers], motion: !!m.capabilities.motion } };
+        capabilities: { visualizer: m.capabilities.visualizer, visualizers: [...visualizers], motion: !!m.capabilities.motion, ...(m.capabilities.pointerDrag !== undefined ? { pointerDrag: m.capabilities.pointerDrag } : {}) } };
 }
 async function readPackage(file) {
     const stat = await fs.stat(file);
